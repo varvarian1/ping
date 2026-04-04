@@ -4,7 +4,7 @@ SRC=./src/
 OUTDIR=./output/
 TARGET=$(OUTDIR)/vping
 
-OBJS=main.o ping.o
+OBJS=main.o ping.o cli.o
 
 $(TARGET): $(OBJS)
 	@mkdir -p $(OUTDIR)
@@ -15,6 +15,9 @@ main.o: $(SRC)main.c
 
 ping.o: $(SRC)ping.c
 	$(CC) -c $(SRC)ping.c -o ping.o
+
+cli.o: $(SRC)cli_parser.c
+	$(CC) -c $(SRC)cli_parser.c -o cli.o
 
 clean:
 	rm -f $(TARGET) *.o

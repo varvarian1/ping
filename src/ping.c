@@ -64,7 +64,7 @@ int ping(const char* ip, const unsigned long timeout_ms, unsigned long* time)
         if (time)
             *time = (unsigned long)elapsed;
 
-        printf("Ping to %s: RTT = %.0f ms\n", ip, elapsed);
+        //printf("Ping to %s: RTT = %.0f ms\n", ip, elapsed);
         return (int)elapsed;
     }
     else
@@ -162,7 +162,7 @@ void fillSockaddrIn(struct sockaddr_in *addr, const char *ip)
     int inetPtoned = inet_pton(AF_INET, ip, &addr->sin_addr);
     if (inetPtoned <= 0)
     {
-        char *newIp = getipbydom(ip);
+        char *newIp = getIpByDomain(ip);
         if (newIp == NULL)
         {
             printf("Failed to resolve domain: %s\n", ip);
@@ -182,7 +182,7 @@ void fillSockaddrIn(struct sockaddr_in *addr, const char *ip)
     }
 }
 
-char* getipbydom(const char* domain)
+char* getIpByDomain(const char* domain)
 {
     static char ip[INET_ADDRSTRLEN];
     struct addrinfo hints, *res;

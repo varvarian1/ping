@@ -15,4 +15,4 @@ int reply(int fd, unsigned long timeout);
 static unsigned short checkSum(unsigned short *addr, int count);
 
 void fillSockaddrIn(struct sockaddr_in *addr, const char *ip);
-char* getipbydom(const char* domain);
+char* getIpByDomain(const char* domain);
