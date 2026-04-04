@@ -1,23 +1,28 @@
-CC=gcc
+CC = gcc
 
-SRC=./src/
-OUTDIR=./output/
-TARGET=$(OUTDIR)/vping
+PREFIX ?= /usr/local
+BINDIR = $(PREFIX)/bin
+TARGET = vping
+CFLAGS = -Wall -Wextra -O2
 
-OBJS=main.o ping.o cli.o
+SRCS = src/main.c src/ping.c src/cli_parser.c
+OBJS := $(SRCS:.c=.o)
+
+all: $(TARGET)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(TARGET): $(OBJS)
-	@mkdir -p $(OUTDIR)
-	$(CC) $(OBJS) -o $(TARGET) -g
+	$(CC) $(CFLAGS) $^ -o $@
 
-main.o: $(SRC)main.c
-	$(CC) -c $(SRC)main.c -o main.o
+install: $(TARGET)
+	install -D $(TARGET) $(BINDIR)/$(TARGET)
 
-ping.o: $(SRC)ping.c
-	$(CC) -c $(SRC)ping.c -o ping.o
-
-cli.o: $(SRC)cli_parser.c
-	$(CC) -c $(SRC)cli_parser.c -o cli.o
+uninstall:
+	rm -f $(BINDIR)/$(TARGET)
 
 clean:
-	rm -f $(TARGET) *.o
+	rm -f $(TARGET) $(OBJS)
+
+.PHONY: all install uninstall clean
